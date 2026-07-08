@@ -23,9 +23,19 @@
           :key="idx"
           title="Click to copy"
         >
-          {{ e.message || e.toString() }}
-          {{ e.marker ? ` - line ${e.marker.line}, ch ${e.marker.ch}` : '' }}
-          {{ helpText ? ` - ${helpText}` : '' }}
+          <span class="error-message">
+            {{ e.message || e.toString() }}
+            {{ e.marker ? ` - line ${e.marker.line}, ch ${e.marker.ch}` : '' }}
+            {{ helpText ? ` - ${helpText}` : '' }}
+          </span>
+          <button
+            class="copy-button"
+            type="button"
+            title="Copy error message"
+            @click.stop="click(e)"
+          >
+            <i class="material-icons">content_copy</i>
+          </button>
         </li>
       </ul>
       <div
@@ -103,9 +113,32 @@ export default Vue.extend({
       }
       li {
         list-style-type: none;
+        display: flex;
+        align-items: flex-start;
+        cursor: pointer;
+        &:hover .copy-button {
+          opacity: 1;
+        }
       }
       i {
         line-height: 28px;
+      }
+      .error-message {
+        flex-grow: 1;
+      }
+      .copy-button {
+        opacity: 0.5;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        margin-left: 0.5rem;
+        color: inherit;
+        transition: opacity 0.2s ease-in-out;
+        .material-icons {
+          font-size: 16px;
+          line-height: 18px;
+        }
       }
       .help-links {
         margin-top: 1rem;
